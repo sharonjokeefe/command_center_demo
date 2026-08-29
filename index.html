@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharon's Command Center</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#202124;--muted:#6b7280;--line:#e5e7eb;--accent:#374151;--good:#15803d;--pink:#fce7f3}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+header{padding:20px 28px 14px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:10}h1{margin:0;font-size:27px}header p{margin:4px 0 0;color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.nav{border:1px solid var(--line);padding:9px 14px;border-radius:10px;font-weight:700;cursor:pointer;background:var(--card);color:var(--text)}.nav.active{background:var(--accent);color:#fff}.nav.business.active{color:#fff}
+main{max-width:1100px;margin:auto;padding:24px}.back{color:#c34f72;font-weight:700;cursor:pointer;margin-bottom:12px}.accent-line{height:6px;border-radius:8px;background:var(--business,#374151);margin:0 0 20px}.page-title{font-size:30px;margin:0}.page-sub{margin:4px 0 20px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:120px}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.value{font-size:27px;font-weight:800;margin-top:7px}.sub{font-size:13px;color:var(--muted);margin-top:5px}.section{margin-top:25px}.section h2{margin:0 0 12px;font-size:20px}.section p{color:var(--muted)}
+.business-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.business-card{border-top:4px solid var(--business)}.business-card .name{font-weight:800;margin-top:8px}.business-card .value{font-size:25px}
+.table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.table th,.table td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}.table th{font-size:12px;color:var(--muted);font-weight:700}.table tr:last-child td{border-bottom:0}.change{font-weight:800}.up{color:#9a7200}.status{font-size:12px;padding:5px 9px;border-radius:999px;background:#f3f4f6;color:var(--muted);display:inline-block}.connected{background:#dcfce7;color:#166534}.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.explore{cursor:pointer;transition:transform .12s}.explore:hover{transform:translateY(-2px)}.explore h3{margin:0 0 4px}.explore p{margin:0;font-size:13px}
+.platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.platform{display:flex;justify-content:space-between;align-items:center;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.theme-btn{margin-left:auto}.themes{display:none;gap:8px;flex-wrap:wrap;margin-top:10px}.themes.open{display:flex}.sw{width:29px;height:29px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}.notice{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);border-left:5px solid var(--good);margin-bottom:18px}
+.empty{padding:25px;border:1px dashed var(--line);border-radius:14px;background:var(--card);color:var(--muted)}.money-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.setting-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border-bottom:0}
+@media(max-width:900px){.grid,.business-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards3,.platforms{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){header{padding:16px}.theme-btn{margin-left:0}main{padding:14px}.grid,.business-grid,.cards3,.platforms,.money-grid{grid-template-columns:1fr}.table{font-size:13px}.page-title{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Sharon's Command Center</h1><p>Prototype v0.3 structure — now becoming the working dashboard</p>
+<nav id="nav"></nav>
+<div class="themes" id="themes">
+<button class="sw" style="background:#f7f7f5" data-bg="#f7f7f5" data-card="#fff" data-text="#202124"></button>
+<button class="sw" style="background:#fce7f3" data-bg="#fce7f3" data-card="#fff" data-text="#4a1530"></button>
+<button class="sw" style="background:#e8f1ee" data-bg="#e8f1ee" data-card="#fff" data-text="#173b38"></button>
+<button class="sw" style="background:#c8f0f5" data-bg="#c8f0f5" data-card="#fff" data-text="#0b3b4a"></button>
+<button class="sw" style="background:#e7efe4" data-bg="#e7efe4" data-card="#fff" data-text="#19351e"></button>
+<button class="sw" style="background:#302326" data-bg="#302326" data-card="#3b2f32" data-text="#fff"></button>
+</div>
+</header>
+<main><div id="app"></div></main>
+<script>
+const businesses=[
+ {id:'debanshar',name:'Debanshar',full:'Debanshar Enterprises',color:'#4f8b68',desc:'Business dashboard'},
+ {id:'sharri',name:'Sharri',full:'Sharri Smith / Welcome Home',color:'#8b5cf6',desc:'Publishing / creative'},
+ {id:'woo',name:'Wonderful Woo-Woo',full:'Wonderful Woo-Woo',color:'#ef72ad',desc:'Products / marketplace'},
+ {id:'pete',name:'Pete',full:'Pete Solves Problems',color:'#4385d8',desc:'Media / content'}
+];
+const platforms=['Facebook','YouTube','TikTok','X','Instagram','Etsy','Google','Shopify','KDP','Printify','Redbubble','Gumroad','TikTok Shop','Facebook Marketplace','Google Analytics'];
+let active='empire';
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+function esc(v){return String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function moneyCard(label,value='—',sub='Not connected'){return `<div class="card"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub}</div></div>`}
+function navRender(){
+ const items=[['empire','Empire'],...businesses.map(b=>[b.id,b.name]),['money','Money'],['settings','Settings']];
+ nav.innerHTML=items.map(([id,label])=>`<button class="nav ${active===id?'active':''} ${businesses.some(b=>b.id===id)?'business':''}" data-id="${id}" ${businesses.some(b=>b.id===id)?`style="--business:${businesses.find(b=>b.id===id).color}"`:''}>${label}</button>`).join('');
+ nav.innerHTML+=`<button class="nav theme-btn" id="themeBtn">⚙ Home Theme</button>`;
+ nav.querySelectorAll('.nav[data-id]').forEach(b=>b.onclick=()=>{active=b.dataset.id;render()});
+ document.getElementById('themeBtn').onclick=()=>document.getElementById('themes').classList.toggle('open');
+}
+function empire(){
+ app.innerHTML=`
+ <div class="notice">Command Center shell loaded successfully. The dashboard is allowed to say <b>not connected</b>; it is never allowed to invent a number.</div>
+ <div class="grid">${moneyCard('Revenue','$—','Connect financial source')}${moneyCard('Expenses','$—','Connect financial source')}${moneyCard('Profit','$—','Calculated automatically')}${moneyCard('Total Audience','—','Platform totals when connected')}</div>
+ <section class="section"><h2>Businesses</h2><div class="business-grid grid">${businesses.map(b=>`<div class="card business-card" style="--business:${b.color}"><div class="label" style="color:${b.color}">${esc(b.full)}</div><div class="value">$—</div><div class="sub">Revenue · Expenses · Margin</div></div>`).join('')}</div></section>
+ <section class="section"><h2>Audience at a glance</h2><div class="grid">${moneyCard('Total Audience','0','Across connected platforms')}${moneyCard('New','0 ↑','Last 30 days')}${moneyCard('Lost','0','Last 30 days')}${moneyCard('Net Growth','0 ↑','Last 30 days')}</div></section>
+ <section class="section"><h2>Audience by platform</h2><table class="table"><thead><tr><th>Platform</th><th>Audience</th><th>30-day change</th></tr></thead><tbody>${['Facebook','YouTube','TikTok','X','Instagram'].map(p=>`<tr><td>${p}</td><td>0</td><td class="change up">0 ↑</td></tr>`).join('')}</tbody></table></section>
+ <section class="section"><h2>Explore</h2><div class="cards3">${[['Finance','Revenue, expenses, profit, margin and history','money'],['Audience','Current, new, lost, net growth and history','audience'],['Social','Platform growth, engagement and content performance','social'],['Sales','Orders and conversion where relevant','sales'],['Insights','Meaningful trends supported by real data','insights'],['Needs Attention','Items that genuinely require action','attention']].map(x=>`<div class="card explore" onclick="alert('${x[0]} will become a live view as its data source is connected.')"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></section>`;
+}
+function businessPage(b){
+ app.innerHTML=`<div style="--business:${b.color}"><div class="back" onclick="go('empire')">← Back</div><div class="accent-line"></div><h2 class="page-title">${esc(b.name)}</h2><p class="page-sub">${esc(b.desc)}</p>
+ <div class="grid">${moneyCard('Revenue','$0 ↑','YTD')}${moneyCard('Expenses','$0 ↑','YTD')}${moneyCard('Profit','$0 ↑','YTD')}${moneyCard('Margin','—','YTD')}</div>
+ <section class="section"><h2>Audience at a glance</h2><div class="grid">${moneyCard('Total Audience','0','Across connected platforms')}${moneyCard('New','0 ↑','Last 30 days')}${moneyCard('Lost','0','Last 30 days')}${moneyCard('Net Growth','0 ↑','Last 30 days')}</div></section>
+ <section class="section"><h2>Audience by platform</h2><table class="table"><thead><tr><th>Platform</th><th>Audience</th><th>30-day change</th></tr></thead><tbody>${['Facebook','YouTube','TikTok','X','Instagram'].map(p=>`<tr><td>${p}</td><td>0</td><td class="change up">0 ↑</td></tr>`).join('')}</tbody></table></section>
+ <section class="section"><h2>Explore</h2><div class="cards3">${[['Finance','Revenue, expenses, profit, margin and history'],['Audience','Current, new, lost, net growth and history'],['Social','Platform growth, engagement and content performance'],['Sales','Orders and conversion where relevant'],['Insights','Meaningful trends supported by real data'],['Needs Attention','Items that genuinely require action']].map(x=>`<div class="card explore"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></section></div>`;
+}
+function money(){
+ app.innerHTML=`<div class="back" onclick="go('empire')">← Back</div><h2 class="page-title">Money</h2><p class="page-sub">One financial view across the Command Center.</p><div class="grid money-grid">${moneyCard('Revenue','$—','Waiting for source')}${moneyCard('Expenses','$—','Waiting for source')}${moneyCard('Profit','$—','Calculated from real data')}</div><section class="section"><div class="empty"><b>Financial connections are next.</b><br>Nothing here is pretending to know your money until we connect the source that actually knows it.</div></section>`;
+}
+function settings(){
+ app.innerHTML=`<div class="back" onclick="go('empire')">← Back</div><h2 class="page-title">Settings</h2><p class="page-sub">Command Center rules and connections.</p><div class="card"><div class="setting-row"><b>Data integrity rule</b><span class="status connected">Always on</span></div><div class="setting-row"><b>Problem → idea → build → test → learn → improve</b><span class="status connected">Build rule</span></div><div class="setting-row"><b>Connected backend</b><span class="status">Not connected</span></div><div class="setting-row"><b>Platform APIs</b><span class="status">Not connected</span></div></div><section class="section"><h2>Platform connections</h2><div class="platforms">${platforms.map(p=>`<div class="platform"><b>${p}</b><span class="status">Not connected</span></div>`).join('')}</div></section>`;
+}
+function go(id){active=id;render()}
+function render(){navRender();if(active==='empire')empire();else if(active==='money')money();else if(active==='settings')settings();else {const b=businesses.find(x=>x.id===active);if(b)businessPage(b)}}
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{document.documentElement.style.setProperty('--bg',b.dataset.bg);document.documentElement.style.setProperty('--card',b.dataset.card);document.documentElement.style.setProperty('--text',b.dataset.text);localStorage.setItem('cc-theme',JSON.stringify(b.dataset))});
+try{const t=JSON.parse(localStorage.getItem('cc-theme'));if(t){document.documentElement.style.setProperty('--bg',t.bg);document.documentElement.style.setProperty('--card',t.card);document.documentElement.style.setProperty('--text',t.text)}}catch(e){}
+render();
+</script>
+</body>
+</html>
